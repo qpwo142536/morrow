@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ME:morrow — 내일의 나에게 보내는 의뢰</title>
+<style>
+:root{--paper:#F4F1EA;--blue:#2A4B7C;--red:#E65A41;--mint:#A8DADC;--ink:#253247;--muted:#7C8795;--white:#fff;--line:#e6e1d7;--shadow:0 12px 34px #26364b12}
+*{box-sizing:border-box}body{margin:0;background:#e9e8e4;color:var(--ink);font-family:Inter,"Pretendard","Noto Sans KR",sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer;border:0}
+.app{max-width:1180px;min-height:100vh;margin:auto;background:var(--paper);display:grid;grid-template-columns:224px 1fr;box-shadow:0 0 60px #17243a12}
+.sidebar{padding:28px 18px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:28px}
+.brand{font-weight:900;font-size:23px;letter-spacing:-1.4px;color:var(--blue)}.brand small{display:block;font-size:10px;letter-spacing:2px;color:var(--muted);font-weight:700;margin-top:4px}
+.profile{background:#fff;border-radius:18px;padding:14px;display:flex;gap:10px;align-items:center}.avatar-mini{width:42px;height:42px;border-radius:14px;background:#e9d4c8;display:grid;place-items:center;font-size:24px}
+.profile b{font-size:13px}.profile span{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.nav{display:grid;gap:7px}.nav button{background:transparent;color:#657184;text-align:left;padding:13px 14px;border-radius:12px;font-weight:650;font-size:13px}.nav button.active,.nav button:hover{background:#e5eaf0;color:var(--blue)}
+.nav .ico{display:inline-block;width:25px}.side-bottom{margin-top:auto;color:var(--muted);font-size:11px;line-height:1.7;padding:10px}
+main{padding:32px 38px 100px;min-width:0}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}.eyebrow{font-size:11px;color:var(--red);font-weight:800;letter-spacing:1.5px}.top h1{font-size:28px;letter-spacing:-1.3px;margin:7px 0 0}.date{font-size:12px;color:var(--muted);background:#fff;padding:10px 14px;border-radius:30px}
+.hero{background:var(--blue);color:white;border-radius:22px;padding:24px 28px;display:flex;justify-content:space-between;align-items:center;gap:18px;box-shadow:var(--shadow);position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:210px;height:210px;border:1px solid #ffffff20;border-radius:50%;right:110px;top:-130px}.hero h2{font-size:20px;margin:0 0 8px}.hero p{margin:0;color:#dbe4ef;font-size:13px;line-height:1.6}.hero button{background:#fff;color:var(--blue);padding:12px 17px;border-radius:12px;font-weight:800;white-space:nowrap;z-index:1}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:18px 0 26px}.stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}.stat span{font-size:11px;color:var(--muted)}.stat strong{display:block;font-size:23px;margin-top:7px;color:var(--blue)}.stat small{font-size:10px;color:#8993a0}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:25px 0 13px}.section-head h3{margin:0;font-size:16px}.section-head button{background:transparent;color:var(--blue);font-size:12px;font-weight:750}
+.quick{background:#fff;border:1px solid var(--line);border-radius:17px;padding:13px;display:flex;gap:10px}.quick input{border:0;outline:0;flex:1;min-width:0;padding:5px 8px;font-size:13px}.primary{background:var(--red);color:white;border-radius:11px;padding:11px 16px;font-size:12px;font-weight:800}
+.hint{font-size:11px;color:var(--muted);margin:8px 4px}
+.task-list{display:grid;gap:10px}.task{background:white;border:1px solid var(--line);border-radius:16px;padding:15px 17px;display:flex;align-items:center;gap:13px}.task .stamp{width:38px;height:38px;background:#f7e5df;color:var(--red);border-radius:12px;display:grid;place-items:center;font-size:17px}.task .info{flex:1;min-width:0}.task b{font-size:13px}.task p{margin:5px 0 0;color:var(--muted);font-size:11px}.tag{font-size:10px;padding:6px 9px;border-radius:20px;background:#edf2f7;color:var(--blue);font-weight:750}.task .done{background:#e5f2ef;color:#397b71}
+.grid2{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px}.panel h3{margin:0 0 12px;font-size:14px}.progress{height:8px;background:#edf0f2;border-radius:20px;overflow:hidden;margin:12px 0}.progress i{display:block;width:65%;height:100%;background:var(--mint);border-radius:20px}.panel p{font-size:11px;color:var(--muted);line-height:1.6}.reward{display:flex;align-items:center;gap:12px}.reward .medal{width:48px;height:48px;border-radius:15px;background:#fff0d8;display:grid;place-items:center;font-size:24px}
+.page{display:none}.page.active{display:block}
+.character-layout{display:grid;grid-template-columns:1fr 1fr;gap:16px}.character-card{border:1px solid var(--line);border-radius:18px;background:white;padding:16px;display:flex;gap:14px;align-items:center}.character{width:90px;height:110px;position:relative;flex:none}.hair{position:absolute;left:17px;top:4px;width:58px;height:46px;border-radius:50% 50% 35% 35%;z-index:2}.face{position:absolute;left:23px;top:22px;width:47px;height:52px;border-radius:42% 42% 47% 47%;z-index:3;display:flex;justify-content:space-evenly;align-items:center;padding-top:6px}.eye{width:5px;height:8px;border-radius:50%;background:#342b2a}.body{position:absolute;left:13px;bottom:0;width:66px;height:42px;border-radius:22px 22px 12px 12px}.character:after{content:"";position:absolute;left:39px;top:56px;width:14px;height:4px;border-bottom:1.5px solid #a85f63;border-radius:50%;z-index:4}
+.character.jiyu .hair{background:#302b2a}.character.jiyu .face{background:#f1d2bd}.character.jiyu .body{background:#9eafc2}.character.minjun .hair{background:#6b3929;height:49px;border-radius:45% 55% 25% 30%;transform:rotate(-5deg)}.character.minjun .face{background:#d99d79;border-radius:40% 40% 42% 42%}.character.minjun .body{background:#d5b45f}.character.seojun .hair{background:#242b38;height:39px;border-radius:48% 48% 18% 18%}.character.seojun .face{background:#e7c4ae}.character.seojun .body{background:#647d91}.character.yuna .hair{background:#a85e45;height:54px;border-radius:50% 50% 25% 25%}.character.yuna .face{background:#f5d8c4;width:51px;left:21px}.character.yuna .eye{width:7px;height:10px}.character.yuna .body{background:#d98c91}.character.doha .hair{background:#4b3b4a;height:44px;border-radius:48% 48% 35% 25%;transform:rotate(4deg)}.character.doha .face{background:#c98e75;border-radius:43% 43% 48% 48%}.character.doha .body{background:#7b6a83}
+.character.minjun:after{width:8px;left:45px;transform:rotate(-12deg)}.character.seojun:after{width:12px;border-radius:0}.character.yuna:after{width:5px;height:5px;border:1px solid #a85f63;border-radius:50%;left:44px;top:58px}.character.doha:after{width:13px;border-bottom:2px solid #8e4f52}
+.char-meta b{font-size:14px}.char-meta p{font-size:11px;color:var(--muted);line-height:1.5;margin:5px 0}.unlock{font-size:10px;font-weight:800;color:#a66c2e}
+.premium{background:#f8f4ed;border:1px dashed #c9bda9}.locked{filter:saturate(.5)}.premium-label{font-size:10px;background:#2a4b7c;color:#fff;padding:5px 8px;border-radius:20px}
+.modal-bg{display:none;position:fixed;inset:0;background:#17243a66;align-items:center;justify-content:center;padding:18px;z-index:10}.modal-bg.show{display:flex}.modal{background:#fff;border-radius:20px;padding:24px;width:min(460px,100%);box-shadow:var(--shadow)}.modal h2{font-size:19px;margin:0 0 8px}.modal p{font-size:12px;color:var(--muted);line-height:1.6}.modal label{font-size:11px;font-weight:750;display:block;margin:14px 0 6px}.modal input,.modal textarea,.modal select{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px;outline-color:var(--mint)}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.ghost{background:#f0f1f2;color:#596475;border-radius:10px;padding:10px 14px;font-size:12px}
+.bottom-nav{display:none}
+@media(max-width:800px){.app{display:block}.sidebar{display:none}main{padding:25px 18px 95px}.top h1{font-size:23px}.hero{padding:20px}.hero h2{font-size:17px}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:19px}.grid2,.character-layout{grid-template-columns:1fr}.bottom-nav{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);justify-content:space-around;padding:9px 4px calc(9px + env(safe-area-inset-bottom));z-index:5}.bottom-nav button{background:transparent;color:#778294;font-size:10px;display:grid;gap:3px;justify-items:center}.bottom-nav button.active{color:var(--blue);font-weight:800}.bottom-nav span{font-size:18px}}
+@media(max-width:430px){.date{font-size:10px}.hero{align-items:flex-start;flex-direction:column}.hero button{width:100%}.stats{grid-template-columns:repeat(3,1fr)}.stat span{font-size:9px}.task{padding:12px}.tag{font-size:9px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand">ME:morrow<small>YOUR TOMORROW, ON CONTRACT</small></div>
+  <div class="profile"><div class="avatar-mini">🧑🏻‍💼</div><div><b>오늘의 나</b><span>미래의 나를 고용 중</span></div></div>
+  <nav class="nav">
+    <button class="active" data-page="home"><span class="ico">⌂</span>접수 데스크</button>
+    <button data-page="requests"><span class="ico">▤</span>내 의뢰함</button>
+    <button data-page="replan"><span class="ico">↻</span>재계획 센터</button>
+    <button data-page="archive"><span class="ico">▣</span>완수 스탬프</button>
+    <button data-page="character"><span class="ico">♙</span>나의 대리인</button>
+  </nav>
+  <div class="side-bottom">작은 약속이 쌓여<br><b>내일의 나</b>를 만듭니다.</div>
+</aside>
+<main>
+  <div class="top"><div><div class="eyebrow">MONDAY, YOUR NEW START</div><h1 id="pageTitle">오늘의 접수 데스크</h1></div><div class="date">2026년 11월 30일 · 월요일</div></div>
+  <section class="page active" id="home">
+    <div class="hero"><div><h2>내일의 나에게 맡길 일이 있나요?</h2><p>오늘의 내가 의뢰하면, 미래의 내가 약속하고 실행해요.<br>완벽한 계획보다 작은 약속 하나부터 시작해 봐요.</p></div><button onclick="openModal()">＋ 새 의뢰 접수</button></div>
+    <div class="stats"><div class="stat"><span>이번 주 의뢰 완수율</span><strong id="rate">67%</strong><small>지난주보다 8% 상승</small></div><div class="stat"><span>연속 약속 지킴</span><strong id="streak">3일</strong><small>꾸준함이 쌓이는 중</small></div><div class="stat"><span>모은 스탬프</span><strong id="stampCount">12개</strong><small>나만의 기록 보관</small></div></div>
+    <div class="section-head"><h3>빠른 의뢰 등록</h3><button onclick="openModal()">상세 작성 →</button></div>
+    <div class="quick"><input id="quickInput" placeholder="예: 내일 저녁 8시까지 UXUI 과제 마무리하기"><button class="primary" onclick="quickAdd()">접수하기</button></div><div class="hint">자연어 입력 예시 · 날짜와 할 일을 간단히 적어보세요.</div>
+    <div class="section-head"><h3>다가오는 의뢰</h3><button data-goto="requests">전체 보기 →</button></div>
+    <div class="task-list" id="homeTasks">
+      <div class="task"><div class="stamp">✉</div><div class="info"><b>UXUI 프로토타입 화면 정리</b><p>내일 · 오후 8:00까지 · 예상 60분</p></div><span class="tag">수락 완료</span></div>
+      <div class="task"><div class="stamp">✉</div><div class="info"><b>레퍼런스 이미지 5개 찾기</b><p>12월 2일 · 오후 6:00까지 · 예상 20분</p></div><span class="tag">접수 대기</span></div>
+    </div>
+    <div class="section-head"><h3>이번 주 나의 약속</h3></div>
+    <div class="grid2"><div class="panel"><h3>작은 약속도 성취예요</h3><div class="progress"><i id="progressBar"></i></div><p id="progressText">이번 주 목표 6개 중 4개를 완료했어요. 남은 약속도 하나씩 해봐요.</p></div><div class="panel reward"><div class="medal">🏅</div><div><h3>이번 주 첫 배지</h3><p>약속을 5개 지키면 '성실한 대리인' 배지를 받아요.</p></div></div></div>
+  </section>
+  <section class="page" id="requests"><div class="section-head"><h3>내가 보낸 의뢰</h3><button onclick="openModal()">＋ 새 의뢰</button></div><div class="task-list" id="allTasks"></div></section>
+  <section class="page" id="replan"><div class="hero" style="background:#dceeed;color:#284d55"><div><h2>괜찮아요, 다시 조정하면 돼요.</h2><p style="color:#4d7378">미완료는 실패가 아니라 새로운 일정이 필요한 신호예요.</p></div><span style="font-size:36px">🌱</span></div><div class="section-head"><h3>다시 계획할 의뢰</h3></div><div class="task-list" id="replanTasks"></div><div class="panel" style="margin-top:15px"><h3>AI 마이크로 퀘스트</h3><p>큰 일을 20분 단위로 나누면 시작이 쉬워져요.</p><button class="primary" onclick="splitTask()">20분 과업으로 쪼개기</button><div id="microResult"></div></div></section>
+  <section class="page" id="archive"><div class="section-head"><h3>나의 완수 스탬프 북</h3><span class="tag done" id="archiveCount">12개 모음</span></div><div class="panel"><div style="font-size:40px;letter-spacing:8px" id="stampWall">🔴 🔴 🔴<br>🔴 🔴 🔴</div><p>완료한 의뢰가 나만의 스탬프로 쌓여요. 오늘의 작은 성취를 기록해 보세요.</p></div><div class="section-head"><h3>완료한 의뢰</h3></div><div id="completedList" class="task-list"></div></section>
+  <section class="page" id="character"><div class="hero"><div><h2>나의 미래를 대신할 대리인</h2><p>나와 닮은 대리인을 선택하고, 약속을 지킬수록 꾸며보세요.</p></div><span style="font-size:38px">✦</span></div><div class="section-head"><h3>기본 캐릭터 · 무료</h3><span class="tag">FREE</span></div><div class="character-layout" id="freeChars"></div><div class="section-head"><h3>프리미엄 스타일</h3><span class="premium-label">PREMIUM</span></div><div class="character-layout" id="premiumChars"></div><div class="panel" style="margin-top:16px"><h3>계속 사용하고 싶은 이유</h3><p>의뢰 완수 → 스탬프 적립 → 캐릭터 파츠 해금 → 주간 성장 리포트 확인. 작은 행동이 눈에 보이는 성장으로 연결돼요.</p></div></section>
+</main>
+</div>
+<nav class="bottom-nav"><button class="active" data-page="home">⌂<span>홈</span></button><button data-page="requests">▤<span>의뢰함</span></button><button data-page="replan">↻<span>재계획</span></button><button data-page="archive">▣<span>기록</span></button><button data-page="character">♙<span>캐릭터</span></button></nav>
+<div class="modal-bg" id="modalBg"><div class="modal"><h2>미래의 나에게 의뢰하기</h2><p>언제, 무엇을 해낼지 구체적으로 약속해 주세요.</p><label>의뢰 내용</label><input id="taskName" placeholder="예: UXUI 과제 화면 정리"><label>수행 날짜</label><input id="taskDate" type="date"><label>마감 시간</label><input id="taskTime" type="time" value="20:00"><label>예상 소요 시간</label><select id="taskDuration"><option>20분</option><option>40분</option><option selected>60분</option><option>90분</option><option>120분</option></select><label>완수 후 나에게 줄 보상</label><input id="taskReward" placeholder="예: 좋아하는 카페에서 커피 마시기"><div class="modal-actions"><button class="ghost" onclick="closeModal()">취소</button><button class="primary" onclick="addTask()">의뢰 발송하기</button></div></div></div>
+<script>
+let tasks=[
+ {name:"UXUI 프로토타입 화면 정리",date:"내일",time:"20:00",duration:"60분",status:"수락 완료",reward:""},
+ {name:"레퍼런스 이미지 5개 찾기",date:"12월 2일",time:"18:00",duration:"20분",status:"접수 대기",reward:""}
+],completed=[];
+const chars=[
+ {name:"지유",desc:"차분하고 안정적인 기본 대리인",skin:"#f1d2bd",hair:"#302b2a",eyes:"#342b2a",cloth:"#9eafc2",expr:"차분한 무표정",cls:"jiyu"},
+ {name:"민준",desc:"장난기 있고 자신감 있는 대리인",skin:"#d99d79",hair:"#6b3929",eyes:"#342b2a",cloth:"#d5b45f",expr:"한쪽 입꼬리의 능청스러운 미소",cls:"minjun"},
+ {name:"서준",desc:"시크하고 여유로운 대리인",skin:"#e7c4ae",hair:"#242b38",eyes:"#342b2a",cloth:"#647d91",expr:"반쯤 감긴 나른한 눈",cls:"seojun"},
+ {name:"유나",desc:"밝고 호기심 많은 대리인",skin:"#f5d8c4",hair:"#a85e45",eyes:"#342b2a",cloth:"#d98c91",expr:"동그랗게 뜬 놀란 표정",cls:"yuna"},
+ {name:"도하",desc:"도도하고 독립적인 대리인",skin:"#c98e75",hair:"#4b3b4a",eyes:"#342b2a",cloth:"#7b6a83",expr:"살짝 찌푸린 도도한 표정",cls:"doha"}
+];
+function charHTML(c,paid=false){return `<div class="character-card ${paid?'premium locked':''}"><div class="character ${c.cls}"><div class="hair" style="background:${c.hair}"></div><div class="face" style="background:${c.skin}"><i class="eye" style="background:${c.eyes}"></i><i class="eye" style="background:${c.eyes}"></i></div><div class="body" style="background:${c.cloth}"></div></div><div class="char-meta"><b>${c.name} ${paid?'✦':''}</b><p>${c.desc}<br>피부 ${c.skin} · 머리 ${c.hair}<br>눈 ${c.eyes} · 의상 ${c.cloth}<br>표정: ${c.expr}</p><span class="unlock">${paid?'프리미엄 전용 스타일':'무료 기본 캐릭터'}</span></div></div>`}
+document.getElementById('freeChars').innerHTML=chars.slice(0,3).map(c=>charHTML(c)).join('');
+document.getElementById('premiumChars').innerHTML=chars.slice(3).map(c=>charHTML(c,true)).join('')+`<div class="character-card premium"><div class="character jiyu"><div class="hair" style="background:#d9c5a7"></div><div class="face" style="background:#f4d9c8"><i class="eye"></i><i class="eye"></i></div><div class="body" style="background:#b6c9bf"></div></div><div class="char-meta"><b>시즌 한정 스타일 ✦</b><p>헤어·의상·스탬프 테마를 조합해 나만의 대리인을 완성해요.</p><span class="unlock">프리미엄 커스터마이징</span></div></div>`;
+function showPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===p));document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===p));let titles={home:'오늘의 접수 데스크',requests:'내 의뢰함',replan:'AI 재계획 센터',archive:'완수 스탬프 북',character:'나의 대리인'};document.getElementById('pageTitle').textContent=titles[p];render()}
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+document.querySelectorAll('[data-goto]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.goto)));
+function openModal(){document.getElementById('modalBg').classList.add('show');let d=new Date();d.setDate(d.getDate()+1);document.getElementById('taskDate').value=d.toISOString().slice(0,10)}
+function closeModal(){document.getElementById('modalBg').classList.remove('show')}
+function addTask(){let n=document.getElementById('taskName').value.trim();if(!n){alert('의뢰 내용을 입력해 주세요.');return}let date=document.getElementById('taskDate').value||'내일';tasks.unshift({name:n,date:date,time:document.getElementById('taskTime').value,duration:document.getElementById('taskDuration').value,status:'접수 대기',reward:document.getElementById('taskReward').value});document.getElementById('taskName').value='';closeModal();render();showPage('requests')}
+function quickAdd(){let n=document.getElementById('quickInput').value.trim();if(!n){openModal();return}tasks.unshift({name:n,date:'내일',time:'20:00',duration:'미정',status:'접수 대기',reward:''});document.getElementById('quickInput').value='';render()}
+function taskHTML(t,i){return `<div class="task"><div class="stamp">✉</div><div class="info"><b>${t.name}</b><p>${t.date} · ${t.time}까지 · 예상 ${t.duration}${t.reward?' · 보상 '+t.reward:''}</p></div><span class="tag">${t.status}</span>${t.status!=='완료' ? `<button class="ghost" onclick="completeTask(${i})">완료</button>`:''}</div>`}
+function completeTask(i){let t=tasks.splice(i,1)[0];t.status='완료';completed.unshift(t);render()}
+function render(){document.getElementById('homeTasks').innerHTML=tasks.slice(0,3).map(taskHTML).join('')||'<div class="panel">새로운 의뢰를 접수해 보세요.</div>';document.getElementById('allTasks').innerHTML=tasks.map(taskHTML).join('')||'<div class="panel">아직 보낸 의뢰가 없어요.</div>';document.getElementById('replanTasks').innerHTML=tasks.length?tasks.map((t,i)=>`<div class="task"><div class="stamp">↻</div><div class="info"><b>${t.name}</b><p>${t.date} · ${t.time}까지</p></div><button class="ghost" onclick="reschedule(${i})">날짜 조정</button><button class="ghost" onclick="completeTask(${i})">완료</button></div>`).join(''):'<div class="panel">다시 계획할 의뢰가 없어요. 지금 흐름 좋아요!</div>';document.getElementById('completedList').innerHTML=completed.map(t=>`<div class="task"><div class="stamp">★</div><div class="info"><b>${t.name}</b><p>완수 스탬프 획득 · 약속을 지켰어요</p></div><span class="tag done">완료</span></div>`).join('')||'<div class="panel">완료한 의뢰가 여기에 쌓여요.</div>';document.getElementById('stampCount').textContent=(12+completed.length)+'개';document.getElementById('archiveCount').textContent=(12+completed.length)+'개 모음';document.getElementById('stampWall').innerHTML=('🔴 '.repeat(Math.min(12+completed.length,18))).replace(/(.{12})/g,'$1<br>')}
+function reschedule(i){tasks[i].date='새 일정';tasks[i].status='일정 협상';render();alert('일정을 다시 조정했어요. 부담 없이 새로운 약속을 잡아봐요.')}
+function splitTask(){document.getElementById('microResult').innerHTML='<div class="task" style="margin-top:12px"><div class="stamp">①</div><div class="info"><b>1단계 · 자료 열고 목차 확인</b><p>20분 집중</p></div></div><div class="task"><div class="stamp">②</div><div class="info"><b>2단계 · 핵심 내용 초안 작성</b><p>20분 집중</p></div></div><div class="task"><div class="stamp">③</div><div class="info"><b>3단계 · 빠진 부분 보완</b><p>20분 집중</p></div></div>'}
+render();
+</script>
+</body></html>
